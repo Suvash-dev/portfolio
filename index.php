@@ -21,9 +21,9 @@
         <nav class="navbar navbar-expand-lg">
             <div class="container">
                 <a class="navbar-brand d-flex navbarr" href="#">
-                    <img src="./images/web logo.png" alt="" class="img-fluid">
+                    <img src="./images/weblogo.png" alt="" class="img-fluid">
                     <div class="logoStyle d-none d-lg-block">
-                        <h2>Foyjur Rafee</h2>
+                        <h2>Suvash Chowdhury</h2>
                         <p>Full Stack Developer</p>
                     </div>
                 </a>
@@ -64,7 +64,7 @@
         <div class="container">
             <div class="row">
                 <div class="bannerLeft col-lg-6 col-12 col-md-12 wow fadeInLeft">
-                    <h5><iconify-icon icon="fluent:sparkle-32-regular"></iconify-icon>Available for Freelance</h5>
+                    <h5><iconify-icon icon="fluent:sparkle-32-regular"></iconify-icon>I am available for freelance projects</h5>
                     <h1>Laravel <br> <span>Architect</span></h1>
                     <h6><div class="line"></div>Full Stack Developer</h6>
                     <p>Crafting high-performance web applications with <br> Laravel, PHP, and modern JavaScript frameworks. <br> Turning complex problems into elegant solutions.</p>
