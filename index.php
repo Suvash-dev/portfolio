@@ -1,3 +1,14 @@
+<?php 
+
+include_once "./database/env.php";
+
+$query = "SELECT * FROM banners LIMIT 1" ;
+$res = mysqli_query($db, $query);
+$banner = mysqli_fetch_assoc($res);
+
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -60,17 +71,28 @@
 
     <!-- ----------------------------------------------------------------------- -->
     <!--                             Banner Section                              -->
+
+    <?php 
+    if(isset($banner)){
+        ?>
     <section id="banner">
         <div class="container">
             <div class="row">
                 <div class="bannerLeft col-lg-6 col-12 col-md-12 wow fadeInLeft">
-                    <h5><iconify-icon icon="fluent:sparkle-32-regular"></iconify-icon>I am available for freelance projects</h5>
-                    <h1>Laravel <br> <span>Architect</span></h1>
-                    <h6><div class="line"></div>Full Stack Developer</h6>
-                    <p>Crafting high-performance web applications with <br> Laravel, PHP, and modern JavaScript frameworks. <br> Turning complex problems into elegant solutions.</p>
+                    <h5><iconify-icon icon="fluent:sparkle-32-regular"></iconify-icon>I am available for <?= $banner['job_type']  ?> </h5>
+                    <h1><?= $banner['moto']  ?><br> <span>Architect</span></h1>
+                    <h6><div class="line"></div> <?= $banner['title']  ?> </h6>
+                    <p><?= $banner['short_description']  ?></p>
                     <div class="bannerBtn">
-                        <a class="btn_primary" href="#">View My Work <iconify-icon icon="lucide:arrow-right"></iconify-icon></a>
-                        <a class="btn_secondary" href="./ats resume.pdf" download="./ats resume.pdf">Download Resume <iconify-icon icon="material-symbols:download-rounded"></iconify-icon></a>
+                        <a class="btn_primary" href="<?= $banner['cta_link']  ?>">  <?= $banner['cta_text']  ?> <iconify-icon icon="lucide:arrow-right"></iconify-icon></a>
+                        <?php 
+                        if(isset($banner['cv'])){
+                            ?>
+                        <a class="btn_secondary" href=" ./<?= $banner['cv'] ?> " download="./<?= $banner['cv'] ?>">Download Resume <iconify-icon icon="material-symbols:download-rounded"></iconify-icon></a>
+                         <?php
+                        }
+                        
+                        ?>
                     </div>
                     <hr>
                     <div class="amolnama">
@@ -90,7 +112,7 @@
                 </div>
                 <div class="bannerRight col-lg-6 col-12 col-md-12 wow fadeInRight">
                     <img src="./images/codeSS.png" alt="" class="code img-fluid">
-                    <div class="manWrapper"><img src="./images/gemini image.jpeg" alt="" class="man img-fluid"></div>
+                    <div class="manWrapper"><img src="./<?= $banner['image'] ?>" alt="" class="man img-fluid"></div>
                     <div class="loadingPg">
                         <div class="div1"></div>
                         <div class="div2"></div>
@@ -104,6 +126,11 @@
             </div>
         </div>
     </section>
+    <?php 
+    }
+    
+    ?>
+    
     <!-- ----------------------------------------------------------------------- -->
 
     <!-- ----------------------------------------------------------------------- -->

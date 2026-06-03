@@ -36,7 +36,7 @@ include_once "./layouts/header.php";
                                 
                     <form id="jobForm" action="../controller/banner_store.php" method="POST" enctype="multipart/form-data">
                     
-                            <div class="row">
+                            <div class="row ">
                                 <div class="col-md-3 mb-3">
                                     <label for="job_type" class="form-label">Job Type</label>
                                     <select class="form-select" id="job_type" name="job_type">
